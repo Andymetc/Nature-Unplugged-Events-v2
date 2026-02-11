@@ -1,0 +1,218 @@
+/* ─── 1. Variables & Setup ─── */
+:root {
+    --black: #1a1a1a;
+    --white: #ffffff;
+    --grey: #e0e0e0;         /* Card background */
+    --grey-light: #f5f5f5;   /* Page background if needed */
+    --grey-dark: #b0b0b0;    /* Image placeholders */
+    --grey-mid: #999999;     /* Meta text */
+
+    --font-heading: 'Bremlin', 'Impact', 'Arial Black', sans-serif;
+    --font-body: 'Helvetica Neue', 'Arial', sans-serif;
+
+    --space-xl: 80px;
+    --space-l: 40px;
+    --space-m: 20px;
+    --space-s: 10px;
+    --border-radius: 20px;
+    --max-width: 1100px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--black);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+/* ─── 2. Typography Scale (matches V1 brand) ─── */
+
+/* Headings — Bremlin */
+h1, .h1 { font-family: var(--font-heading); font-size: 64px; line-height: normal; font-weight: 400; }
+h2, .h2 { font-family: var(--font-heading); font-size: 48px; line-height: normal; font-weight: 400; margin-bottom: var(--space-l); }
+h3, .h3 { font-family: var(--font-heading); font-size: 36px; line-height: normal; font-weight: 400; margin-bottom: 12px; }
+
+.logo { font-family: var(--font-heading); font-size: 1.2rem; letter-spacing: 0.1em; }
+
+/* Subtitles — Helvetica Neue Bold */
+.subtitle-1 { font-family: var(--font-body); font-size: 28px; line-height: normal; font-weight: 700; }
+.subtitle-2 { font-family: var(--font-body); font-size: 20px; line-height: normal; font-weight: 700; }
+
+/* Body — Helvetica Neue Medium */
+.body-1    { font-family: var(--font-body); font-size: 18px; line-height: normal; font-weight: 500; }
+.body-1-b  { font-family: var(--font-body); font-size: 18px; line-height: normal; font-weight: 700; }
+.body-2    { font-family: var(--font-body); font-size: 16px; line-height: 1.7; font-weight: 500; color: var(--grey-mid); margin-bottom: 20px; }
+.body-2-b  { font-family: var(--font-body); font-size: 16px; line-height: normal; font-weight: 700; }
+
+/* Captions — Helvetica Neue Medium */
+.caption   { font-family: var(--font-body); font-size: 14px; line-height: normal; font-weight: 500; }
+
+/* Meta */
+.meta {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--grey-mid);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.dot { width: 8px; height: 8px; background: var(--grey-dark); border-radius: 50%; display: inline-block; }
+
+/* Display helper */
+.display-text {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: normal;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+
+/* ─── 3. Layout Utilities ─── */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-m);
+}
+
+/* ─── 4. Navigation ─── */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--grey);
+}
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    align-items: center;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--grey-mid);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--black); }
+.btn-donate {
+    border: 1.5px solid var(--black) !important;
+    color: var(--black) !important;
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-weight: 600 !important;
+}
+
+/* ─── 5. Hero Section ─── */
+.hero-section {
+    background: var(--grey);
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+/* ─── 6. "Upcoming Events" (Grey Cards) ─── */
+section { margin-bottom: var(--space-xl); }
+
+.event-card-horizontal {
+    display: flex;
+    background: var(--grey);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    margin-bottom: 30px;
+    min-height: 300px;
+}
+
+.card-image {
+    width: 35%;
+    background: var(--grey-dark);
+}
+
+.card-content {
+    padding: 40px;
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Pill Button */
+.btn-pill {
+    background: var(--grey-dark);
+    border: none;
+    border-radius: 20px;
+    width: 120px;
+    height: 40px;
+    color: transparent;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+}
+.btn-pill:hover { background: var(--black); }
+
+/* ─── 7. "Get Ready For..." (White BG, List Style) ─── */
+.list-section .list-item {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    align-items: center;
+}
+
+.list-image {
+    width: 250px;
+    height: 250px;
+    background: var(--grey);
+    border-radius: var(--border-radius);
+    flex-shrink: 0;
+}
+
+.list-content {
+    max-width: 600px;
+}
+
+.placeholder-btn {
+    width: 140px;
+    height: 40px;
+    background: var(--grey);
+    border-radius: 20px;
+}
+
+/* ─── 8. Footer ─── */
+footer {
+    background: var(--black);
+    padding: 80px 0;
+    text-align: center;
+}
+footer .display-text {
+    color: var(--white);
+    font-size: 64px;
+    letter-spacing: 0.05em;
+}
+
+/* ─── 9. Mobile Responsiveness ─── */
+@media (max-width: 768px) {
+    .event-card-horizontal, .list-section .list-item { flex-direction: column; }
+    .card-image, .list-image { width: 100%; height: 200px; }
+    .card-content { width: 100%; }
+    h1 { font-size: 40px; }
+    h2 { font-size: 36px; }
+    .display-text { font-size: 36px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 0.78rem; }
+}
